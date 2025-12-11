@@ -16,7 +16,13 @@ class GhostAgent(Agent):
 
     def getDistribution(self, state):
         util.raiseNotDefined()
-
+class RandomGhost( GhostAgent ):
+    "A ghost that chooses a legal action uniformly at random."
+    def getDistribution( self, state ):
+        dist = util.Counter()
+        for a in state.getLegalActions( self.index ): dist[a] = 1.0
+        dist.normalize()
+        return dist
 class AStarGhost(GhostAgent):
     def __init__(self, index):
         super().__init__(index)
